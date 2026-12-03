@@ -1,14 +1,39 @@
 <div align="center">
 
-![Downdraft Pro Banner](banner.png)
+<img src="banner.png" alt="Downdraft Pro — Pure Download. Zero Seeding." width="100%" />
+
+<br />
+<br />
+
+<img src="icon.png" alt="Downdraft Pro Icon" width="68" height="68" />
 
 # Downdraft Pro
 
-**One-Way Magnet Engine for Windows — Pure Download. Zero Seeding.**
+### One-Way Magnet Engine for Windows — Pure Download. Zero Seeding.
 
-[![Latest Release](https://img.shields.io/github/v/release/sahanRanasingha/downdraft-pro?style=for-the-badge&color=FF6B1A&label=Latest%20Release)](https://github.com/sahanRanasingha/downdraft-pro/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-14D99A?style=for-the-badge)](#download)
-[![Get Pro License](https://img.shields.io/badge/Get%20Pro%20License-Buy%20Me%20a%20Coffee-FF9F1C?style=for-the-badge)](https://buymeacoffee.com/rsahan/e/605504)
+A lightweight (~19 MB), precision-engineered Windows 10/11 desktop magnet & `.torrent` downloader built to **protect your upload quota**, maximize encrypted TCP speeds, run quietly in your System Tray, and disconnect automatically at 100%.
+
+<p>
+  <a href="https://github.com/sahanRanasingha/downdraft-pro/releases/latest">
+    <img src="https://img.shields.io/github/v/release/sahanRanasingha/downdraft-pro?style=for-the-badge&color=FF6B1A&label=Latest%20Release" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/sahanRanasingha/downdraft-pro/releases">
+    <img src="https://img.shields.io/github/downloads/sahanRanasingha/downdraft-pro/total?style=for-the-badge&color=1F2633&label=Downloads" alt="Total Downloads" />
+  </a>
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-14D99A?style=for-the-badge" alt="Windows 10/11 x64" />
+  <a href="https://buymeacoffee.com/rsahan/e/605504">
+    <img src="https://img.shields.io/badge/Get%20Pro%20License-Buy%20Me%20a%20Coffee-FF9F1C?style=for-the-badge" alt="Get Downdraft Pro License" />
+  </a>
+</p>
+
+<p>
+  <a href="#download--installation"><strong>Download</strong></a> &nbsp;·&nbsp;
+  <a href="#why-downdraft-pro"><strong>Why Downdraft</strong></a> &nbsp;·&nbsp;
+  <a href="#key-features"><strong>Features</strong></a> &nbsp;·&nbsp;
+  <a href="#windows-system-tray"><strong>System Tray</strong></a> &nbsp;·&nbsp;
+  <a href="#verify-release-integrity"><strong>Verify SHA-256</strong></a> &nbsp;·&nbsp;
+  <a href="#faq"><strong>FAQ</strong></a>
+</p>
 
 </div>
 
@@ -16,34 +41,153 @@
 
 ## Why Downdraft Pro?
 
-Most BitTorrent clients eat your upload quota and linger in the background seeding long after your download finishes. **Downdraft Pro** is a lightweight (~19 MB), precision-engineered Windows desktop utility built strictly for **one-way pulling**:
+Traditional BitTorrent clients are built to upload continuously while downloading and linger in the background seeding gigabytes after your files finish—burning monthly fiber data quotas and slowing down your connection. **Downdraft Pro** flips the model into a clean, dedicated one-way download instrument.
 
-- **Strict `0 B/s` Upload Lock:** Zero file pieces uploaded while downloading, and instant disconnect at `100%` (`0s` seeded).
-- **High-Speed Pure Encrypted TCP:** Forced full-stream RC4 encryption, 80+ live auto-fetched trackers, NVMe-tuned I/O, and crash-safe `.fastresume`.
-- **Live Telemetry Oscilloscope:** Real-time throughput waveform, connected seeds/peers monitor, and optional bandwidth ceiling.
-- **Power-User Controls:** Unlimited concurrent queue, selective multi-file skipping, browser `magnet:` link integration, and Post-Completion Auto-Exit or Auto-Shutdown.
-- **Seamless Auto-Updates:** Automatically checks this repository for new releases, verifies SHA-256 checksums, and upgrades cleanly in place.
-
----
-
-## Download
-
-1. Grab the latest signed-ready installer from **[Releases → Latest](https://github.com/sahanRanasingha/downdraft-pro/releases/latest)** (`Downdraft-Setup-x.y.z.exe`).
-2. Run the Windows installer (supports per-user or system-wide install + optional `magnet:` link association).
-3. Launch **Downdraft Pro** and activate using your `DDRFT-...` license key from **[Buy Me a Coffee](https://buymeacoffee.com/rsahan/e/605504)** *(valid on up to 2 Windows PCs; self-serve PC deactivation built in)*.
+| Capability | Downdraft Pro | Traditional Torrent Clients |
+| :--- | :--- | :--- |
+| **Upload While Downloading** | **Strict `0 B/s` Piece Upload Lock** (`TX LOCKED`) | Uploads pieces continuously to peers |
+| **Post-Download Seeding** | **`0s` — Flushes disk & disconnects at `100%`** | Stays open seeding indefinitely |
+| **ISP Throttling Defense** | **Forced Full-Stream RC4 + Pure TCP + Stealth Port** | Plaintext / UDP uTP on flagged ports (`6881` / `51413`) |
+| **Installer Footprint** | **~19 MB** native installer (zero ads, zero bloat) | 80–200 MB bundles or ad-supported installers |
+| **Interface & Telemetry** | **Live 30s Throughput Oscilloscope + Native Tray** | Cluttered legacy spreadsheet grids |
+| **Updates** | **Built-in SHA-256 Verified Auto-Updater** | Manual installer downloads |
 
 ---
 
-## Release Integrity
+## Key Features
 
-Every official release published here includes `SHA256SUMS.txt` and `latest.json` generated automatically by CI. Verify your download in PowerShell:
+### Strict Zero-Seeding Engine
+- **Hard `0 B/s` Upload Lock:** Peer unchoking and upload slots are locked to zero by default so no file pieces are uploaded while pulling—verified live in the titlebar (`TX LOCKED · 0 B/s`).
+- **Instant Disconnect at `100%`:** As soon as the final piece passes SHA verification, Downdraft Pro flushes its write cache cleanly to disk, removes the active torrent handle immediately (`0s` seeded), and logs the completed transfer.
+
+### High-Throughput Encrypted Transport
+- **Pure Encrypted TCP Mode:** Disables UDP `uTP` (avoiding router bufferbloat drops and ISP UDP P2P throttling) and forces full-stream **RC4 Message Stream Encryption** on a randomized high TCP port.
+- **80+ Live Auto-Fetched Trackers:** Automatically loads verified global trackers at startup alongside DHT, LSD, UPnP, and NAT-PMP for rapid seed discovery.
+- **NVMe-Tuned Disk Pipeline & Anti-Stall Timeouts:** High-priority async I/O (`16` threads), sequential piece-extent grouping, 10–12s stalled-block recycling, and optional custom speed ceiling (`MB/s`).
+- **Crash-Safe `.fastresume`:** Automatically checkpoints progress every 20 seconds and on exit—restarting a 100+ GB transfer resumes almost instantly without corrupting files.
+
+### Precision Desktop Workspace
+- **Live Signal-Amber Oscilloscope:** Real-time 30-second downstream throughput waveform alongside peak rate, session bytes, active tracker count, and live Seeds/Peers metrics.
+- **Unlimited Concurrent Queue:** Paste `magnet:?` links, drag-and-drop `.torrent` files anywhere onto the window, or associate browser `magnet:` links directly during installation.
+- **Selective Multi-File Inspector:** Inspect every file inside a multi-file magnet/torrent and toggle unwanted files off live.
+- **Post-Completion Automation:** Choose between *Notify Only*, *Open Destination Folder*, *Auto-Close Downdraft Pro*, or *Shut Down PC in 60s* (with a one-click Abort banner).
+
+---
+
+## Windows System Tray
+
+Downdraft Pro is designed to run cleanly out of your way while large downloads finish:
+
+- **Close-to-Tray Background Mode:** Clicking `×` (or `Alt+F4`) hides the window to the Windows System Tray while downloads continue uninterrupted at full speed *(configurable anytime in Settings)*.
+- **One-Click Restore:** Left-click the tray icon—or click any `magnet:` link in your browser—to bring the window straight back to focus.
+- **Live Hover Speed Tooltip & Notifications:** Hovering over the tray icon displays real-time speed (`Downdraft Pro • 42.5 MB/s (1 active · 0 B/s UL)`), and completing a download in the background pops a native Windows notification.
+- **Right-Click Tray Menu:**
+  - **Show Downdraft Pro**
+  - **Pause All Downloads** / **Resume All Downloads**
+  - **Open Downloads Folder**
+  - **Check for Updates…**
+  - **Settings…**
+  - **Exit Downdraft Pro** *(cleanly saves `.fastresume`, flushes disk, and shuts down)*
+
+---
+
+## Download & Installation
+
+> **Note:** Downdraft Pro is a commercial Pro-only application. A valid `DDRFT-` activation key is required to unlock and use the app.
+
+1. **Get Your Pro License Key**
+   Purchase a lifetime one-time license key (valid on up to **2 Windows PCs**) on **[Buy Me a Coffee](https://buymeacoffee.com/rsahan/e/605504)**. Your `DDRFT-XXXX-XXXX-XXXX-XXXX` key is delivered automatically to your email.
+
+2. **Download the Latest Windows Installer**
+   Open **[Releases → Latest](https://github.com/sahanRanasingha/downdraft-pro/releases/latest)** and download `Downdraft-Setup-x.y.z.exe` (~19 MB).
+
+3. **Install & Activate**
+   - Run `Downdraft-Setup-x.y.z.exe` (supports per-user install without admin rights or system-wide install, plus optional `magnet:` link and `.torrent` file associations).
+   - Launch **Downdraft Pro**, paste your `DDRFT-...` license key, and click **Activate License**.
+
+<details>
+<summary><strong>Windows SmartScreen Notice (First-Time Indie Release)</strong></summary>
+
+<br />
+
+Because newly published independent Windows installers take time to build Microsoft SmartScreen reputation, Windows Defender may show *"Windows protected your PC"* on first launch.
+
+1. Verify the file's SHA-256 hash against `SHA256SUMS.txt` on the Release page (instructions below).
+2. Click **More info** → **Run anyway** to start the official Downdraft Pro installer.
+
+</details>
+
+---
+
+## System Requirements
+
+| Requirement | Specification |
+| :--- | :--- |
+| **Operating System** | Windows 10 (1809+) or Windows 11 (64-bit / x64) |
+| **WebView Runtime** | Microsoft Edge WebView2 *(pre-installed on Windows 10 & 11)* |
+| **Disk Space** | ~60 MB for application installation (+ space for your downloads) |
+| **Network** | Active internet connection for license verification & transfers |
+
+---
+
+## Automatic Updates & Release Integrity
+
+### Built-In Auto-Updater
+Downdraft Pro automatically checks `sahanRanasingha/downdraft-pro` on startup (and anytime via **Tray → Check for Updates…** or **Settings → Check Updates**). When a new version is published:
+1. An unobtrusive **Update & Restart** banner appears at the top of the app.
+2. The installer downloads directly from official GitHub Releases and is verified against its published **SHA-256 checksum** before launching.
+3. Your license activation, settings, and active download queue are preserved seamlessly across upgrades.
+
+### Verify Release Integrity Manually
+Every release published to this repository is built automatically via CI/CD and ships with `SHA256SUMS.txt` and `latest.json`. To manually verify your downloaded installer in PowerShell:
 
 ```powershell
 Get-FileHash .\Downdraft-Setup-1.0.0.exe -Algorithm SHA256
 ```
 
+Compare the output hash with the corresponding entry in `SHA256SUMS.txt` attached to the release.
+
 ---
 
-## Licensing & Attributions
+## FAQ
 
-Downdraft Pro is commercial software. Third-party open-source component notices (BSD-3-Clause, Apache-2.0, PSF-2.0, SIL OFL) are available in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt).
+<details>
+<summary><strong>Does Downdraft Pro really upload 0 B/s?</strong></summary>
+
+Yes. By default, **Strict Zero-Upload Lock** disables all peer unchoke slots (`unchoke_slots_limit = 0`, `max_uploads = 0`, `active_seeds = 0`), preventing torrent piece payload from being uploaded while downloading, and removes the torrent from the session immediately upon reaching `100%`. Only tiny protocol control/ACK packets required to request pieces are sent.
+
+</details>
+
+<details>
+<summary><strong>Can I transfer my license to a new PC?</strong></summary>
+
+Yes. Each Pro license supports up to **2 Windows PCs** simultaneously. To move an activation slot to a different computer, click the green **`PRO LICENSED`** pill in the top bar and select **Deactivate This PC**—your slot is freed instantly.
+
+</details>
+
+<details>
+<summary><strong>Will closing the app or restarting my PC corrupt a large download?</strong></summary>
+
+No. BitTorrent cryptographically verifies every piece against its SHA hash before marking it complete, and Downdraft Pro automatically flushes disk caches and saves `.fastresume` checkpoints every 20 seconds and on exit. Even after an unexpected power loss, only incomplete partial blocks are re-fetched cleanly.
+
+</details>
+
+<details>
+<summary><strong>Where are settings, queue state, and fast-resume files stored?</strong></summary>
+
+All local configuration and `.fastresume` checkpoints are stored cleanly in `%APPDATA%\Downdraft`. Downloaded files save to your chosen destination folder (default: `%USERPROFILE%\Downloads\Downdraft`).
+
+</details>
+
+---
+
+## Licensing & Responsible Use
+
+- **Commercial License:** Downdraft Pro is commercial software. Purchase a license at [buymeacoffee.com/rsahan/e/605504](https://buymeacoffee.com/rsahan/e/605504).
+- **Lawful Use:** Downdraft Pro is a general-purpose BitTorrent/magnet transfer utility intended for lawful downloads (such as Linux distributions, open-source software, public datasets, and authorized media). Users are solely responsible for complying with applicable laws in their jurisdiction.
+- **Open-Source Attributions:** Built using permissively licensed components (`libtorrent` BSD-3-Clause, `pywebview` BSD-3-Clause, `Nuitka` Apache-2.0, `Python` PSF-2.0, and SIL OFL typography). See [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt).
+
+<div align="center">
+  <br />
+  <sub>© 2026 Downdraft Software · Official Release &amp; Auto-Update Distribution Hub</sub>
+</div>
