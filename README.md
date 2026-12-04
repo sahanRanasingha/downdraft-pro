@@ -9,9 +9,9 @@
 
 # Downdraft Pro
 
-### One-Way Magnet Engine for Windows — Pure Download. Zero Seeding.
+### One-Way Magnet Engine for Windows & macOS — Pure Download. Zero Seeding.
 
-A lightweight (~19 MB), precision-engineered Windows 10/11 desktop magnet & `.torrent` downloader built to **protect your upload quota**, maximize encrypted TCP speeds, run quietly in your System Tray, and disconnect automatically at 100%.
+A lightweight, precision-engineered **Windows 10/11 & macOS (Apple Silicon + Intel)** desktop magnet & `.torrent` downloader built to **protect your upload quota**, maximize encrypted TCP speeds, run quietly in your System Tray, and disconnect automatically at 100%.
 
 <p>
   <a href="https://github.com/sahanRanasingha/downdraft-pro/releases/latest">
@@ -20,7 +20,8 @@ A lightweight (~19 MB), precision-engineered Windows 10/11 desktop magnet & `.to
   <a href="https://github.com/sahanRanasingha/downdraft-pro/releases">
     <img src="https://img.shields.io/github/downloads/sahanRanasingha/downdraft-pro/total?style=for-the-badge&color=1F2633&label=Downloads" alt="Total Downloads" />
   </a>
-  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-14D99A?style=for-the-badge" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-14D99A?style=for-the-badge" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-14D99A?style=for-the-badge" alt="macOS Apple Silicon & Intel" />
   <a href="https://buymeacoffee.com/rsahan/e/605504">
     <img src="https://img.shields.io/badge/Get%20Pro%20License-Buy%20Me%20a%20Coffee-FF9F1C?style=for-the-badge" alt="Get Downdraft Pro License" />
   </a>
@@ -74,7 +75,7 @@ Traditional BitTorrent clients are built to upload continuously while downloadin
 
 ---
 
-## Windows System Tray
+## System Tray & macOS Menu Bar
 
 Downdraft Pro is designed to run cleanly out of your way while large downloads finish:
 
@@ -98,11 +99,18 @@ Downdraft Pro is designed to run cleanly out of your way while large downloads f
 1. **Get Your Pro License Key**
    Purchase a lifetime one-time license key (valid on up to **2 Windows PCs**) on **[Buy Me a Coffee](https://buymeacoffee.com/rsahan/e/605504)**. Your `DDRFT-XXXX-XXXX-XXXX-XXXX` key is delivered automatically to your email.
 
-2. **Download the Latest Windows Installer**
-   Open **[Releases → Latest](https://github.com/sahanRanasingha/downdraft-pro/releases/latest)** and download `Downdraft-Setup-x.y.z.exe` (~19 MB).
+2. **Download the Installer for Your Platform**
+   Open **[Releases → Latest](https://github.com/sahanRanasingha/downdraft-pro/releases/latest)** and pick your build:
+
+   | Platform | Chip / Architecture | File |
+   | :--- | :--- | :--- |
+   | **Windows 10 / 11** | 64-bit (`x64`) | `Downdraft-Setup-x.y.z.exe` |
+   | **macOS 13+** | Apple Silicon (`M1 / M2 / M3 / M4`) | `Downdraft-Pro-x.y.z-macOS-AppleSilicon.dmg` |
+   | **macOS 13+** | Intel (`x86_64`) | `Downdraft-Pro-x.y.z-macOS-Intel.dmg` |
 
 3. **Install & Activate**
-   - Run `Downdraft-Setup-x.y.z.exe` (supports per-user install without admin rights or system-wide install, plus optional `magnet:` link and `.torrent` file associations).
+   - **Windows:** Run `Downdraft-Setup-x.y.z.exe` (supports per-user or system-wide install + optional `magnet:` and `.torrent` associations).
+   - **macOS:** Open the `.dmg` for your chip and drag **Downdraft Pro.app** into **Applications**.
    - Launch **Downdraft Pro**, paste your `DDRFT-...` license key, and click **Activate License**.
 
 <details>
@@ -117,14 +125,26 @@ Because newly published independent Windows installers take time to build Micros
 
 </details>
 
+<details>
+<summary><strong>macOS Gatekeeper Notice (First Launch)</strong></summary>
+
+<br />
+
+macOS builds are ad-hoc signed natively on Apple Silicon &amp; Intel runners. On first launch, if macOS displays *"Downdraft Pro cannot be verified"*:
+
+1. Right-click (or Control-click) **Downdraft Pro.app** in Applications → **Open** → **Open**; or
+2. Open **System Settings → Privacy &amp; Security** and click **Open Anyway**.
+
+</details>
+
 ---
 
 ## System Requirements
 
 | Requirement | Specification |
 | :--- | :--- |
-| **Operating System** | Windows 10 (1809+) or Windows 11 (64-bit / x64) |
-| **WebView Runtime** | Microsoft Edge WebView2 *(pre-installed on Windows 10 & 11)* |
+| **Operating System** | Windows 10/11 (64-bit) or macOS 13+ (Apple Silicon M1–M4 & Intel x86_64) |
+| **WebView Runtime** | Native Edge WebView2 (Windows) / Native Apple WKWebView (macOS) — pre-installed |
 | **Disk Space** | ~60 MB for application installation (+ space for your downloads) |
 | **Network** | Active internet connection for license verification & transfers |
 
@@ -142,7 +162,13 @@ Downdraft Pro automatically checks `sahanRanasingha/downdraft-pro` on startup (a
 Every release published to this repository is built automatically via CI/CD and ships with `SHA256SUMS.txt` and `latest.json`. To manually verify your downloaded installer in PowerShell:
 
 ```powershell
-Get-FileHash .\Downdraft-Setup-1.0.0.exe -Algorithm SHA256
+# Windows (PowerShell)
+Get-FileHash .\Downdraft-Setup-1.1.0.exe -Algorithm SHA256
+```
+
+```bash
+# macOS (Terminal)
+shasum -a 256 Downdraft-Pro-1.1.0-macOS-AppleSilicon.dmg
 ```
 
 Compare the output hash with the corresponding entry in `SHA256SUMS.txt` attached to the release.
@@ -175,7 +201,7 @@ No. BitTorrent cryptographically verifies every piece against its SHA hash befor
 <details>
 <summary><strong>Where are settings, queue state, and fast-resume files stored?</strong></summary>
 
-All local configuration and `.fastresume` checkpoints are stored cleanly in `%APPDATA%\Downdraft`. Downloaded files save to your chosen destination folder (default: `%USERPROFILE%\Downloads\Downdraft`).
+All local configuration and `.fastresume` checkpoints are stored cleanly in `%APPDATA%\Downdraft` (Windows) or `~/Library/Application Support/Downdraft` (macOS). Downloaded files save to your chosen destination folder (default: `%USERPROFILE%\Downloads\Downdraft`).
 
 </details>
 
