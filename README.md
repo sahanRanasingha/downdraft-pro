@@ -125,17 +125,25 @@ Because newly published independent Windows installers take time to build Micros
 
 </details>
 
-<details>
-<summary><strong>macOS Gatekeeper Notice (First Launch)</strong></summary>
+### macOS First-Launch Instructions (Gatekeeper)
 
-<br />
+Because Downdraft Pro macOS builds are currently ad-hoc signed (not yet Apple-notarized), macOS may show *"Apple could not verify 'Downdraft Pro' is free of malware"* the first time you open it. You only need to allow it **once**:
 
-macOS builds are ad-hoc signed natively on Apple Silicon &amp; Intel runners. On first launch, if macOS displays *"Downdraft Pro cannot be verified"*:
+#### Option 1 — System Settings (Recommended on macOS 15 Sequoia & newer)
+1. First, drag **Downdraft Pro.app** from the `.dmg` into your **Applications** folder and try opening it once.
+2. When the popup appears, click **Done** *(do **not** click Move to Trash)*.
+3. Open **System Settings → Privacy &amp; Security** and scroll down to the **Security** section.
+4. Next to *"Downdraft Pro" was blocked*, click **Open Anyway**.
+5. Confirm with Touch ID or your Mac password, then click **Open**.
 
-1. Right-click (or Control-click) **Downdraft Pro.app** in Applications → **Open** → **Open**; or
-2. Open **System Settings → Privacy &amp; Security** and click **Open Anyway**.
+#### Option 2 — Quick Terminal One-Liner
+After dragging **Downdraft Pro.app** into **Applications**, open **Terminal** and run:
 
-</details>
+```bash
+xattr -cr "/Applications/Downdraft Pro.app"
+```
+
+This clears macOS's browser download quarantine tag (`com.apple.quarantine`) so **Downdraft Pro** opens normally right away.
 
 ---
 
